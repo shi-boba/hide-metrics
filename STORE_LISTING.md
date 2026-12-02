@@ -13,7 +13,7 @@ Hide Metrics: views, likes and YouTube Studio stats
 ## Summary / short description (≤ 132 chars)
 
 ```
-Hide views, subscribers, likes, revenue and stats pages on YouTube Studio and YouTube, with an optional lock until a date.
+Hide views, likes and subscriber counts on YouTube, and stats pages and revenue in YouTube Studio.
 ```
 
 ## Category
@@ -27,22 +27,22 @@ English (UK)
 ## Detailed description
 
 ```
-Hide Metrics takes the numbers off YouTube Studio and YouTube, so you can make
-and watch videos without checking how they're doing.
+Hide Metrics takes the numbers off YouTube and YouTube Studio, so you can watch
+and make videos without checking how they're doing.
 
 Choose what to hide:
-• Stats pages: Studio's Insights pages, live subscriber count and realtime data
 • Views
-• Subscribers
-• Revenue
 • Likes
+• Subscribers
 • Comments (counts and the comment section; off by default)
+• Stats pages: Studio's Insights pages, live subscriber count and realtime data
+• Revenue
 • AI features: Ask Studio, "Catch me up", AI suggestions and summaries
 • Promotions: YouTube's own cards in Studio, like brand deals and Creator Insider
 
 Choose where:
-• YouTube Studio
 • YouTube (everyone's videos, not just your own)
+• YouTube Studio
 
 Hidden things are simply gone: no grey bars, no blur, no "show anyway" button.
 Open a stats page and you'll see a quiet page saying it's hidden. Or let
@@ -103,9 +103,10 @@ Not affiliated with YouTube or Google.
 
 ## Assets
 
-- **Screenshots (1280×800):** built from a made-up demo channel, not a real
-  Studio. Regenerate with the steps in the README ("Store screenshots"); they
-  land in `dist/`.
+- **Screenshots (1280×800), in this order:** 1 YouTube home, 2 a video page,
+  3 Studio dashboard, 4 hard mode, 5 Insights hidden. All made-up pages, never
+  a real YouTube or Studio. `scripts/render_shots.sh` writes them to `dist/`
+  (README, "Store screenshots").
 - **Small promo tile (440×280):** `python3 scripts/promo_tile.py` writes
   `dist/promo-small-440x280.png`.
 - **Store icon (128×128):** `icons/icon128.png`.

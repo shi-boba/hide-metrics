@@ -4,27 +4,27 @@
 [![Version](https://img.shields.io/chrome-web-store/v/mlfmeigifcmllfmiaomllincgkgdkkgi?label=version)](https://chromewebstore.google.com/detail/hide-metrics/mlfmeigifcmllfmiaomllincgkgdkkgi)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/dpashutskii)
 
-A Chrome extension (Manifest V3) that hides the numbers on **YouTube Studio**
-and **YouTube**: views, subscribers, likes, revenue, comment counts, stats
+A Chrome extension (Manifest V3) that hides the numbers on **YouTube** and
+**YouTube Studio**: views, likes, subscribers, comment counts, revenue, stats
 pages and AI prompts. Hidden things are simply gone: no grey bars, no blur, no
 "show anyway" button.
 
-![Hide Metrics on a demo channel's Studio dashboard](docs/screenshot.png)
+![Hide Metrics on a made-up YouTube home page: videos with no view counts](docs/screenshot.png)
 
 ## What it hides
 
 Eight switches, each meaning the same thing on every site:
 
-| Switch | YouTube Studio | YouTube |
+| Switch | YouTube | YouTube Studio |
 |---|---|---|
-| **Stats pages** | Insights (channel and per video), live subscriber count, realtime data, links to them | YouTube's own analytics URLs |
-| **Views** | View counts, Channel analytics summary, top content, Views column | View counts on cards, watch page, Shorts, "watching" on lives |
-| **Subscribers** | Current subscribers, live count, Recent subscribers card | Counts under videos, on channel pages, in search |
-| **Revenue** | Estimated revenue (dashboard summary, Content column) | — |
-| **Likes** | Like counts on videos, posts and comments | Like counts on videos, Shorts and comments |
-| **Comments** *(off by default)* | Comment counts, Comments card, the comments inbox | Comment section and counts |
-| **AI features** | Ask Studio, "Catch me up", AI suggestions, AI replies | "Ask" panel where present |
-| **Promotions** | YouTube's own dashboard cards: Ideas for you (brand deals), Creator Insider, What's new in Studio | — |
+| **Stats pages** | YouTube's own analytics URLs | Insights (channel and per video), live subscriber count, realtime data, links to them |
+| **Views** | View counts on cards, watch page, Shorts, "watching" on lives | View counts, Channel analytics summary, top content, Views column |
+| **Subscribers** | Counts under videos, on channel pages, in search | Current subscribers, live count, Recent subscribers card |
+| **Revenue** | — | Estimated revenue (dashboard summary, Content column) |
+| **Likes** | Like counts on videos, Shorts and comments | Like counts on videos, posts and comments |
+| **Comments** *(off by default)* | Comment section and counts | Comment counts, Comments card, the comments inbox |
+| **AI features** | "Ask" panel where present | Ask Studio, "Catch me up", AI suggestions, AI replies |
+| **Promotions** | — | YouTube's own dashboard cards: Ideas for you (brand deals), Creator Insider, What's new in Studio |
 
 Under **On**, each site has its own switch. The switch at the top of the popup
 pauses everything.
@@ -125,10 +125,18 @@ bash scripts/package.sh
 files. Store copy and permission justifications are in
 [`STORE_LISTING.md`](STORE_LISTING.md).
 
-**Store screenshots** come from a made-up channel, never a real Studio: serve
-the repo as above, open `store/demo-studio.html?shot=dashboard` (also
-`?shot=locked`, `?shot=blocked`) at 1280×800 in light mode, take a screenshot,
-and normalize it with `python3 scripts/store_screenshot.py <png> dist/<name>.png`.
+**Store screenshots** come from made-up pages, never a real YouTube or Studio:
+`store/demo-youtube.html` (`?shot=home`, `?shot=watch`) and
+`store/demo-studio.html` (`?shot=dashboard`, `?shot=locked`, `?shot=blocked`).
+
+```bash
+scripts/render_shots.sh
+```
+
+It renders them with headless Chrome straight from disk and writes the five
+store screenshots (1280×800, in the store's order) to `dist/`, plus the two
+YouTube pictures for tacodigest.com/hide-metrics to `dist/landing/`. Look at
+each one before uploading. `docs/screenshot.png` is a copy of the first.
 
 ## Privacy
 

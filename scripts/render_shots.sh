@@ -11,12 +11,16 @@
 # if the popup is missing, the iframe didn't load.
 #
 # Chrome: set CHROME, or the newest Chrome for Testing in ~/.cache/selenium is
-# used. --use-mock-keychain keeps macOS from asking for a keychain password.
+# used, else Google Chrome from /Applications. --use-mock-keychain keeps macOS
+# from asking for a keychain password.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [[ -z "${CHROME:-}" ]]; then
-  CHROME=$(ls -d "$HOME"/.cache/selenium/chrome/mac-arm64/*/"Google Chrome for Testing.app"/Contents/MacOS/"Google Chrome for Testing" 2>/dev/null | sort -V | tail -1 || true)
+  CHROME=$(ls -d "$HOME"/.cache/selenium/chrome/mac-*/*/"Google Chrome for Testing.app"/Contents/MacOS/"Google Chrome for Testing" 2>/dev/null | sort -V | tail -1 || true)
+fi
+if [[ -z "${CHROME:-}" && -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ]]; then
+  CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 fi
 [[ -x "${CHROME:-}" ]] || { echo "No Chrome found; set CHROME=/path/to/chrome" >&2; exit 1; }
 

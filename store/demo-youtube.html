@@ -7,7 +7,8 @@
 <!--
   Made-up YouTube pages, shown as they look with Hide Metrics on, for the
   Chrome Web Store screenshots and tacodigest.com/hide-metrics. Every video,
-  channel and person here is invented. Open from disk or a local server:
+  channel and person here is invented. Open it through a local server, or from
+  disk with Chrome's --allow-file-access-from-files (the popup iframe needs it):
     /store/demo-youtube.html?shot=home    home page + popup
     /store/demo-youtube.html?shot=watch   a video page
   scripts/render_shots.sh renders them; see README → "Store screenshots".
@@ -33,11 +34,13 @@
   .side i { width: 20px; height: 20px; border: 2px solid #555; border-radius: 4px; flex: none; }
   .side hr { border: 0; border-top: 1px solid var(--yt-line); margin: 10px 0; }
   .side h4 { font-size: 15px; font-weight: 500; margin: 6px 12px 4px; }
-  .feed { flex: 1; padding: 0 24px; overflow: hidden; }
+  /* Three 320px columns ending at x=1252, so on the home shot the third column sits exactly
+     under the popup (left 932, width 320) and no sliver of it shows at the popup's edges. */
+  .feed { flex: 1; padding: 0 28px 0 40px; overflow: hidden; }
   .chips { display: flex; gap: 12px; padding: 12px 0 20px; white-space: nowrap; }
   .chips span { padding: 7px 12px; border-radius: 8px; background: var(--yt-chip); font-size: 14px; font-weight: 500; }
   .chips span.on { background: var(--yt-ink); color: #fff; }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 16px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 320px); gap: 32px 16px; }
   .card .th { aspect-ratio: 16 / 9; border-radius: 12px; position: relative; }
   .len { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.75); color: #fff; font-size: 12px; font-weight: 500; padding: 2px 5px; border-radius: 4px; }
   .info { display: flex; gap: 12px; margin-top: 12px; }

@@ -23,6 +23,11 @@
   ];
   // Latest post: likes and comments as two unlabeled rows.
   const postStats = 'ytcd-post-stats-item';
+  // Community → Mentions: the video card's one line is "channel • N views •
+  // age" as bare text, so the whole line goes with Views. The header above
+  // already names who mentioned you and when.
+  const mentionViews = 'ytcp-mention-entry #context-metadata';
+  const mentionSubscribers = 'ytcp-mention-entry #subscriber-count';
   const isStatsPage = (url) => /\/(analytics|explore)(\/|$)/.test(url.pathname);
 
   HM.registerSite({
@@ -76,6 +81,7 @@
         'ytcd-channel-facts-item .section-title:has(+ .top-videos)',
         'ytcd-channel-facts-item .top-videos',
         '.tablecell-views',
+        mentionViews,
       ],
       subscribers: [
         'ytcd-channel-facts-item .apply-item-padding:has(> .subscribers-title)',
@@ -83,6 +89,8 @@
         'ytcd-card:has(ytcd-recent-activity-subscribers)',
         // Account switcher (avatar → Switch account): name, @handle, subscribers.
         'ytd-account-item-renderer tp-yt-paper-item-body > yt-formatted-string:nth-of-type(3)',
+        mentionSubscribers,
+        '.tablecell-subscribers', // Content detection → Copyright → Matches
       ],
       revenue: [
         ...summary,

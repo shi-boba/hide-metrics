@@ -113,6 +113,22 @@ test('Studio realtime and live-count pages are blocked by their own switch', () 
   assert.equal(studio.pageSwitch(new URL(`https://studio.youtube.com/channel/${CH}/analytics/hub_overview`)), null);
 });
 
+// Checked live 2026-12-06 (structure only).
+test('Studio Community → Mentions: views line and subscriber count follow their own switch', () => {
+  const views = 'ytcp-mention-entry #context-metadata';
+  const subs = 'ytcp-mention-entry #subscriber-count';
+  const onlyViews = HM.buildCss(studio, { views: true });
+  const onlySubs = HM.buildCss(studio, { subscribers: true });
+  assert.ok(onlyViews.includes(views) && !onlyViews.includes(subs));
+  assert.ok(onlySubs.includes(subs) && !onlySubs.includes(views));
+});
+
+test('Studio tables: the Subscribers column (Copyright → Matches) hides under Subscribers', () => {
+  // Header and body cells share the class, so the column goes whole.
+  assert.ok(studio.selectors.subscribers.includes('.tablecell-subscribers'));
+  assert.ok(!HM.buildCss(studio, { views: true }).includes('.tablecell-subscribers'));
+});
+
 test('Insights AI card disappears with its frame', () => {
   assert.ok(studio.selectors.aiFeatures.includes('yt-card-view-model:has(ytcp-ask-studio-card-view-model)'));
 });

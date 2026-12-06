@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Hide Metrics",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Hide views, likes and subscriber counts on YouTube, and stats pages and revenue in YouTube Studio.",
   "homepage_url": "https://tacodigest.com/hide-metrics?utm_source=hide-metrics&utm_medium=extension&utm_campaign=details",
   "icons": {

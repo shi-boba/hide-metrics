@@ -133,6 +133,13 @@ test('Insights AI card disappears with its frame', () => {
   assert.ok(studio.selectors.aiFeatures.includes('yt-card-view-model:has(ytcp-ask-studio-card-view-model)'));
 });
 
+// Checked live 2026-12-09 (structure only).
+test('YouTube Collaborators dialog: the "@handle • N subscribers" line hides under Subscribers', () => {
+  const sel = 'yt-dialog-view-model yt-list-item-view-model:has(avatar-view-model) [class*="ListItemViewModelSubtitle"]';
+  assert.ok(youtube.selectors.subscribers.includes(sel));
+  assert.ok(!HM.buildCss(youtube, { views: true }).includes(sel));
+});
+
 test('YouTube: like count on your own videos (older toggle button in the actions row)', () => {
   // Owners get ytd-toggle-button-renderer instead of like-button-view-model (seen 2026-11).
   assert.ok(youtube.selectors.likes.includes('ytd-watch-metadata #top-level-buttons-computed > ytd-toggle-button-renderer [class*="ButtonTextContent"]'));

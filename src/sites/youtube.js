@@ -20,6 +20,10 @@
   ];
   // Account switcher (avatar → Switch account): name, @handle, subscribers.
   const accountSubs = 'ytd-account-item-renderer tp-yt-paper-item-body > yt-formatted-string:nth-of-type(3)';
+  // Collaborators dialog (videos made by several channels: click the names
+  // under the title). Each row's second line is "@handle • N subscribers" as
+  // one bare string, so the whole line goes; the channel name stays.
+  const collaboratorSubs = 'yt-dialog-view-model yt-list-item-view-model:has(avatar-view-model) [class*="ListItemViewModelSubtitle"]';
 
   HM.registerSite({
     id: 'youtube',
@@ -66,6 +70,7 @@
         ...headerCounts,
         'ytd-about-channel-renderer tr:has(yt-icon[icon="person_radar"])',
         accountSubs,
+        collaboratorSubs,
         'ytd-c4-tabbed-header-renderer #subscriber-count',
         // Channel cards in search: handle and count share one line.
         'ytd-channel-renderer #metadata',

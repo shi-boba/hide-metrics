@@ -74,6 +74,8 @@
         'ytd-c4-tabbed-header-renderer #subscriber-count',
         // Channel cards in search: handle and count share one line.
         'ytd-channel-renderer #metadata',
+        // Featured channels shelf on a channel's Home tab: the name stays.
+        'ytd-grid-channel-renderer #thumbnail-attribution',
       ],
       likes: [
         'like-button-view-model [class*="ButtonTextContent"]',

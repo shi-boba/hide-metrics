@@ -28,6 +28,15 @@
   // already names who mentioned you and when.
   const mentionViews = 'ytcp-mention-entry #context-metadata';
   const mentionSubscribers = 'ytcp-mention-entry #subscriber-count';
+  // Content page, newer layout (seen 2026-12 on a new channel): shelves of
+  // Videos, Shorts and Playlists made of YouTube's lockup cards. A card's
+  // stats row is [bar-chart icon] N [speech-bubble icon] N; playlists show
+  // [bar-chart icon] N • Playlist. The icons are unnamed SVGs, so they are
+  // told apart by position (views first) and by shape, in case either changes.
+  // "View all" opens the older table, covered by the .tablecell-* lines.
+  const cardIcon = 'yt-lockup-view-model yt-content-metadata-view-model [class*="LeadingIcon"]';
+  const cardViews = `${cardIcon}:is(:first-child, :has(path[d^="M1.5 1a.5.5 0 01.5.5V10h8.5"]))`;
+  const cardComments = `${cardIcon}:is(:not(:first-child), :has(path[d^="M9.5 1a2 2 0 012 2v5a2 2 0 01-2 2H7.1"]))`;
   const isStatsPage = (url) => /\/(analytics|explore)(\/|$)/.test(url.pathname);
 
   HM.registerSite({
@@ -82,6 +91,9 @@
         'ytcd-channel-facts-item .top-videos',
         '.tablecell-views',
         mentionViews,
+        cardViews,
+        `${cardViews} + [class*="MetadataText"]`,
+        `${cardViews} + [class*="MetadataText"] + [class*="Delimiter"]`,
       ],
       subscribers: [
         'ytcd-channel-facts-item .apply-item-padding:has(> .subscribers-title)',
@@ -110,6 +122,8 @@
         'ytcd-entity-snapshot-item ytcp-ve:has(#view-comments-button)',
         '.tablecell-comments',
         'ytcp-comments-section',
+        cardComments,
+        `${cardComments} + [class*="MetadataText"]`,
       ],
       aiFeatures: [
         'ytcp-creator-chat-trigger',

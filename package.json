@@ -1,6 +1,6 @@
 {
   "name": "hide-metrics",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": true,
   "type": "module",
   "description": "Hide views, likes and subscriber counts on YouTube, and stats pages and revenue in YouTube Studio.",

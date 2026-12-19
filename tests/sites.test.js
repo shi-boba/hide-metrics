@@ -148,6 +148,29 @@ test('YouTube channel Home: featured channels shelf counts hide under Subscriber
   assert.ok(!HM.buildCss(youtube, { views: true }).includes(sel));
 });
 
+// Checked live 2026-12-19 (structure only). Newer channels get a Content page
+// of shelves (Videos, Shorts, Playlists) built from YouTube's lockup cards.
+// Each card's stats row is [bar-chart icon] N [speech-bubble icon] N, and
+// playlists show [bar-chart icon] N • Playlist. The icons are unnamed SVGs.
+test('Studio Content shelves: card views and comments follow their own switch', () => {
+  const card = 'yt-lockup-view-model yt-content-metadata-view-model [class*="LeadingIcon"]';
+  const onlyViews = HM.buildCss(studio, { views: true });
+  const onlyComments = HM.buildCss(studio, { comments: true });
+  const views = studio.selectors.views.filter((sel) => sel.startsWith(card));
+  const comments = studio.selectors.comments.filter((sel) => sel.startsWith(card));
+  // icon, its number, and (views only) the dot before "Playlist"
+  assert.equal(views.length, 3);
+  assert.equal(comments.length, 2);
+  assert.ok(views.some((sel) => sel.endsWith('+ [class*="MetadataText"]')));
+  assert.ok(views.some((sel) => sel.endsWith('+ [class*="Delimiter"]')));
+  assert.ok(comments.some((sel) => sel.endsWith('+ [class*="MetadataText"]')));
+  // told apart by position and by icon shape, so either change alone is survived
+  assert.ok(views[0].includes(':first-child') && views[0].includes('path[d^="M1.5 1a.5.5 0 01.5.5V10'));
+  assert.ok(comments[0].includes(':not(:first-child)') && comments[0].includes('path[d^="M9.5 1a2 2 0 012 2v5'));
+  for (const sel of views) assert.ok(!onlyComments.includes(sel), sel);
+  for (const sel of comments) assert.ok(!onlyViews.includes(sel), sel);
+});
+
 test('YouTube: like count on your own videos (older toggle button in the actions row)', () => {
   // Owners get ytd-toggle-button-renderer instead of like-button-view-model (seen 2026-11).
   assert.ok(youtube.selectors.likes.includes('ytd-watch-metadata #top-level-buttons-computed > ytd-toggle-button-renderer [class*="ButtonTextContent"]'));

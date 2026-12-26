@@ -24,6 +24,15 @@
   // under the title). Each row's second line is "@handle • N subscribers" as
   // one bare string, so the whole line goes; the channel name stays.
   const collaboratorSubs = 'yt-dialog-view-model yt-list-item-view-model:has(avatar-view-model) [class*="ListItemViewModelSubtitle"]';
+  // Channel "About" dialog (…more in the header), rebuilt 2026-12. Its rows are
+  // bare <tr>s with unnamed SVG icons that load after the text. The last three
+  // are always subscribers, videos, views, so position hides them before they
+  // show; the icon's shape covers a channel where one of the rows is missing,
+  // and keeps the Joined and country rows (round icons) from being taken then.
+  const aboutRow = 'ytw-about-channel-renderer tr';
+  const notRoundIcon = ':not(:has(path[d^="M12 1C5.925 1 1 5.925"]))';
+  const aboutViews = `${aboutRow}:is(:last-child${notRoundIcon}, :has(path[d^="M1.283 18.719a1 1 0 001.415"]))`;
+  const aboutSubs = `${aboutRow}:is(:nth-last-child(3)${notRoundIcon}, :has(path[d^="M19.4.2a1 1 0 00-.2 1.4"]))`;
 
   HM.registerSite({
     id: 'youtube',
@@ -60,7 +69,8 @@
         // End screen.
         '.ytp-videowall-still-info-author',
         '.ytp-modern-videowall-still-view-count-and-date-info',
-        // Channel "About" dialog (…more): the total views row.
+        // Channel "About" dialog (…more): the total views row, new and older.
+        aboutViews,
         'ytd-about-channel-renderer tr:has(yt-icon[icon="trending_up"])',
         ...headerCounts,
       ],
@@ -68,6 +78,7 @@
         '#owner-sub-count',
         'ytd-video-description-infocards-section-renderer #subtitle',
         ...headerCounts,
+        aboutSubs,
         'ytd-about-channel-renderer tr:has(yt-icon[icon="person_radar"])',
         accountSubs,
         collaboratorSubs,

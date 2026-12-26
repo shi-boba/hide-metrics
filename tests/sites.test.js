@@ -74,6 +74,24 @@ test('channel About dialog: subscribers and views rows', () => {
   assert.ok(youtube.selectors.views.includes('ytd-about-channel-renderer tr:has(yt-icon[icon="trending_up"])'));
 });
 
+// Checked live 2026-12-26 (structure only). The dialog was rebuilt as
+// ytw-about-channel-renderer: rows are bare <tr>s with unnamed SVG icons, and
+// the last three are always subscribers, videos, views.
+test('channel About dialog, rebuilt: subscribers and views rows follow their own switch', () => {
+  const row = 'ytw-about-channel-renderer tr';
+  const views = youtube.selectors.views.filter((sel) => sel.startsWith(row));
+  const subs = youtube.selectors.subscribers.filter((sel) => sel.startsWith(row));
+  assert.equal(views.length, 1);
+  assert.equal(subs.length, 1);
+  // By position, so nothing shows while the icons load; by icon shape too, in
+  // case a row is missing. The Joined and country rows are never taken.
+  assert.ok(views[0].includes(':last-child') && views[0].includes('path[d^="M1.283 18.719a1 1 0 001.415"]'));
+  assert.ok(subs[0].includes(':nth-last-child(3)') && subs[0].includes('path[d^="M19.4.2a1 1 0 00-.2 1.4"]'));
+  for (const sel of [views[0], subs[0]]) assert.ok(sel.includes(':not(:has(path[d^="M12 1C5.925 1 1 5.925"]))'), sel);
+  assert.ok(!HM.buildCss(youtube, { views: true }).includes(subs[0]));
+  assert.ok(!HM.buildCss(youtube, { subscribers: true }).includes(views[0]));
+});
+
 test('page header counts (channel subscribers, playlist views) hide under both switches', () => {
   const header = youtube.selectors.subscribers.filter((sel) => sel.startsWith('yt-page-header-view-model'));
   assert.ok(header.length >= 2);
